@@ -7,7 +7,7 @@
     <meta name="description" content="Contact The Toilet Doctor for plumbing, repairs and installation in Brusubi Phase One, The Gambia." />
     <meta name="theme-color" content="#fcfaf6" />
     <link rel="icon" href="assets/toilet-doctor-mark.png" type="image/png" />
-    <link rel="stylesheet" href="toilet.css" />
+    <link rel="stylesheet" href="toilet.css?v=motion" />
   </head>
   <body>
     <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -55,6 +55,9 @@
 
     <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-ripples" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
         <div class="shell hero-inner">
           <div class="hero-copy">
             <p class="location">
@@ -75,7 +78,9 @@
             </div>
           </div>
           <div class="hero-visual">
-            <img class="hero-photo" src="assets/plumbing-repair.jpg" width="1200" height="900" alt="" fetchpriority="high" />
+            <div class="hero-photo-stage">
+              <img class="hero-photo" src="assets/plumbing-repair.jpg" width="1200" height="900" alt="" fetchpriority="high" />
+            </div>
           </div>
         </div>
       </section>
@@ -156,5 +161,6 @@
         </p>
       </div>
     </footer>
+    <script src="motion.js" defer></script>
   </body>
 </html>
