@@ -7,7 +7,7 @@
     <meta name="description" content="Contact The Toilet Doctor for plumbing, repairs and installation in Brusubi Phase One, The Gambia." />
     <meta name="theme-color" content="#09243d" />
     <link rel="icon" href="assets/toilet-doctor-logo.jpeg" type="image/jpeg" />
-    <link rel="stylesheet" href="toilet.css?v=brand" />
+    <link rel="stylesheet" href="toilet.css?v=contact" />
   </head>
   <body>
     <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -67,7 +67,7 @@
             <h1 id="hero-title">Plumbing help <em>in Brusubi.</em></h1>
             <p class="hero-description">Leaking tap? Running toilet? We handle repairs, installations and general plumbing for homes and workplaces.</p>
             <div class="hero-actions">
-              <a class="button button-accent" href="https://wa.me/220877000451">
+              <a class="button button-accent" href="https://wa.me/220877000451" data-whatsapp-number="+220 877000451" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg>
                 WhatsApp us
               </a>
@@ -126,7 +126,7 @@
                 <a class="button button-outline" href="tel:+220877000451" aria-label="Call +220 877000451">
                   <svg class="icon" aria-hidden="true"><use href="#icon-phone" /></svg>Call
                 </a>
-                <a class="button button-primary" href="https://wa.me/220877000451" aria-label="WhatsApp +220 877000451">
+                <a class="button button-primary" href="https://wa.me/220877000451" data-whatsapp-number="+220 877000451" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +220 877000451">
                   <svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg>WhatsApp
                 </a>
               </div>
@@ -137,7 +137,7 @@
                 <a class="button button-outline" href="tel:+220833998241" aria-label="Call +220 833998241">
                   <svg class="icon" aria-hidden="true"><use href="#icon-phone" /></svg>Call
                 </a>
-                <a class="button button-primary" href="https://wa.me/220833998241" aria-label="WhatsApp +220 833998241">
+                <a class="button button-primary" href="https://wa.me/220833998241" data-whatsapp-number="+220 833998241" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +220 833998241">
                   <svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg>WhatsApp
                 </a>
               </div>
@@ -164,6 +164,28 @@
         </div>
       </div>
     </footer>
+    <dialog class="whatsapp-dialog" id="whatsapp-dialog" aria-labelledby="whatsapp-title">
+      <div class="whatsapp-panel">
+        <form class="dialog-close-form" method="dialog">
+          <button class="dialog-close" type="submit" aria-label="Close WhatsApp panel" autofocus>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </form>
+        <span class="dialog-icon"><svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg></span>
+        <h2 id="whatsapp-title">Message us on WhatsApp</h2>
+        <p>WhatsApp opens in a separate tab or app. This page stays open.</p>
+        <div class="whatsapp-number-row">
+          <input class="whatsapp-number" aria-label="WhatsApp number" type="tel" value="+220 877000451" readonly />
+          <button class="button button-outline" id="copy-whatsapp" type="button">Copy number</button>
+        </div>
+        <p class="copy-status" role="status"></p>
+        <a class="button button-accent whatsapp-continue" href="https://wa.me/220877000451" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#icon-message" /></svg>
+          Open WhatsApp
+        </a>
+      </div>
+    </dialog>
+    <script src="contact.js" defer></script>
     <script src="motion.js" defer></script>
   </body>
 </html>

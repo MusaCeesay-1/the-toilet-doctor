@@ -150,7 +150,6 @@ h3 { font-size: 1.25rem; line-height: 1.25; }
   text-underline-offset: .3em;
 }
 
-.site-nav a:hover { color: var(--ink); text-decoration: underline; }
 
 .hero-inner {
   display: grid;
@@ -617,4 +616,122 @@ details p {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-mark { animation: rise-in .7s .3s cubic-bezier(.16, 1, .3, 1) both; }
+}
+
+.site-nav a {
+  position: relative;
+  text-decoration: none;
+}
+
+.site-nav a::after {
+  position: absolute;
+  inset: auto 0 .35rem;
+  height: 2px;
+  border-radius: 2px;
+  background: #e8792d;
+  transform: scaleX(0);
+  transform-origin: left center;
+  content: "";
+}
+
+.site-nav a:is(:hover, :focus-visible) {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-nav a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+.brand:is(:hover, :focus-visible) { color: #125589; }
+.brand:is(:hover, :focus-visible) .brand-mark { border-color: #e8792d; }
+.button-accent:is(:hover, :focus-visible) { background-color: #ffb677; }
+.button-primary:is(:hover, :focus-visible) { background-color: #235579; }
+.button-outline:is(:hover, :focus-visible) { border-color: #e8792d; }
+
+.whatsapp-dialog {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #d5e0e6;
+  border-radius: 1rem 2.6rem 1rem 1rem;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 1.5rem 5rem #091e37a0;
+}
+
+.whatsapp-dialog::backdrop { background: #061c33b0; }
+body:has(.whatsapp-dialog[open]) { overflow: hidden; }
+
+.whatsapp-panel {
+  position: relative;
+  padding: clamp(1.15rem, 5vw, 2rem);
+}
+
+.dialog-close-form {
+  position: absolute;
+  top: .65rem;
+  right: .8rem;
+}
+
+.dialog-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.dialog-close:is(:hover, :focus-visible) { background: var(--pale); color: var(--ink); }
+.dialog-close .icon { width: 1.3rem; height: 1.3rem; }
+
+.dialog-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  margin-bottom: .85rem;
+  border-radius: 50%;
+  background: #feeee1;
+  color: var(--copper);
+  font-size: 1.2rem;
+}
+
+.whatsapp-panel h2 { font-size: clamp(1.9rem, 5vw, 2.55rem); }
+.whatsapp-panel p { margin-top: .6rem; color: var(--muted); }
+
+.whatsapp-number-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: 1.15rem;
+}
+
+.whatsapp-number {
+  flex: 1 1 9rem;
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  padding: .6rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  color: var(--ink);
+  background: var(--pale);
+  font: inherit;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+
+.whatsapp-number-row button { cursor: pointer; font-family: inherit; }
+.whatsapp-panel .copy-status { min-height: 1.5em; margin: .25rem 0 .55rem; font-size: .9rem; }
+.whatsapp-continue { width: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav a::after { transition: transform .24s cubic-bezier(.16, 1, .3, 1); }
+  .brand, .brand-mark { transition: color .2s ease-out, border-color .2s ease-out; }
+  .whatsapp-dialog[open] { animation: rise-in .26s cubic-bezier(.16, 1, .3, 1) both; }
 }
