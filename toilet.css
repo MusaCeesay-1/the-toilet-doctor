@@ -735,3 +735,30 @@ body:has(.whatsapp-dialog[open]) { overflow: hidden; }
   .brand, .brand-mark { transition: color .2s ease-out, border-color .2s ease-out; }
   .whatsapp-dialog[open] { animation: rise-in .26s cubic-bezier(.16, 1, .3, 1) both; }
 }
+
+.plumbing-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.85rem, 2vw, 1.5rem);
+  margin-top: clamp(.85rem, 2vw, 1.5rem);
+}
+
+.plumbing-photo-card {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+
+.plumbing-photo-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1120 / 534;
+  object-fit: cover;
+  background: var(--pale);
+}
+
+.plumbing-photo-copy { padding: clamp(1.05rem, 2.4vw, 1.65rem); }
+
+@media (max-width: 46rem) {
+  .plumbing-photo-grid { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+}
