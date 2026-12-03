@@ -261,18 +261,6 @@ h3 { font-size: 1.25rem; line-height: 1.25; }
   background: var(--white);
 }
 
-.service-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 2.85rem;
-  height: 2.85rem;
-  margin-bottom: 1rem;
-  border-radius: 50%;
-  background: #feeee1;
-  color: var(--copper);
-  font-size: 1.25rem;
-}
-
 .service-card p {
   margin-top: .5rem;
   color: var(--muted);
@@ -378,8 +366,6 @@ details p {
   .hero-inner { grid-template-columns: minmax(0, 1fr); }
   .hero-photo { max-height: 23rem; }
   .service-grid { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
-  .service-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .85rem; }
-  .service-icon { grid-row: span 2; margin: 0; }
   .service-card p { margin-top: .3rem; }
   .contact-layout { grid-template-columns: minmax(0, 1fr); }
 }
@@ -543,7 +529,7 @@ details p {
   .service-card:nth-child(2) { --reveal-delay: .09s; }
   .service-card:nth-child(3) { --reveal-delay: .18s; }
 
-  .button, .service-card, .service-icon {
+  .button, .service-card {
     transition: translate .2s ease-out, background-color .2s ease-out, box-shadow .2s ease-out;
   }
 
@@ -558,11 +544,6 @@ details p {
     .service-card:hover {
       translate: 0 -.3rem;
       box-shadow: 0 1rem 2rem #102b4114;
-    }
-
-    .service-card:hover .service-icon {
-      translate: 0 -.15rem;
-      background: #ffddc3;
     }
   }
 }
@@ -744,7 +725,6 @@ body:has(.whatsapp-dialog[open]) { overflow: hidden; }
 }
 
 .plumbing-photo-card {
-  display: block;
   padding: 0;
   overflow: hidden;
 }
