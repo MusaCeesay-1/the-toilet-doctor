@@ -102,3 +102,63 @@
 
   .wifi-rate .wifi-price { margin-top: 0; }
 }
+
+.wifi-inline {
+  border-top: 1px solid #d5e6e8;
+  background: #e8f4f3;
+}
+
+.wifi-inline-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+}
+
+.wifi-inline-intro > p {
+  margin-top: .75rem;
+  color: var(--muted);
+}
+
+.wifi-inline-rates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+  margin: 1.3rem 0 0;
+}
+
+.wifi-inline-rates > div {
+  padding: clamp(.55rem, 2vw, 1.25rem);
+  border: 1px solid #c7dddd;
+  border-top: 3px solid #338d89;
+  border-radius: .65rem;
+  background: var(--white);
+}
+
+.wifi-inline-rates dt {
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.wifi-inline-rates dd {
+  margin: .25rem 0 0;
+  color: #0e6566;
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 3.5vw, 2.85rem);
+  font-weight: 700;
+  letter-spacing: -.05em;
+  line-height: 1.05;
+}
+
+.wifi-inline-contact .contact-list {
+  margin-top: .65rem;
+  border: 1px solid #c7dddd;
+}
+
+.wifi-inline-contact .wifi-email { color: #105e62; }
+.wifi-inline-contact .wifi-email:is(:hover, :focus-visible) { color: var(--navy); }
+
+@media (max-width: 53rem) {
+  .wifi-inline-layout { grid-template-columns: minmax(0, 1fr); }
+}
