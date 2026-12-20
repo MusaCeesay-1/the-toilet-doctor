@@ -1,0 +1,146 @@
+.job-fields {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.job-fields label {
+  font-weight: 600;
+}
+.job-fields small {
+  font-weight: 400;
+  color: var(--muted);
+}
+.job-fields select,
+.job-fields input,
+.job-fields textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.6rem;
+  border: 1px solid #b7afa3;
+  color: var(--ink);
+  font:
+    400 1rem/1.4 "Segoe UI",
+    sans-serif;
+  background: white;
+  min-width: 0;
+  resize: vertical;
+}
+.whatsapp-panel:has(.job-fields) .dialog-icon {
+  display: none;
+}
+.whatsapp-panel:has(.job-fields) h2 {
+  padding-right: 2rem;
+  font-size: 1.75rem;
+}
+
+.job-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.job-fields label {
+  min-width: 0;
+  font-size: 0.92rem;
+}
+.job-fields label:nth-child(n + 3),
+.draft {
+  grid-column: 1/-1;
+}
+.draft {
+  border-block: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+.draft summary {
+  color: var(--bronze);
+  padding: 0.55rem 0;
+}
+.draft p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-bottom: 0.8rem;
+}
+@media (max-width: 27rem) {
+  .job-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.book-switch {
+  grid-column: 1/-1;
+}
+.whatsapp-panel:has(.booking, .receipt)
+  > :not(#job-details, .dialog-close-form) {
+  display: none;
+}
+.booking fieldset {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+.booking legend,
+.receipt h3 {
+  font: normal 1.8rem Georgia;
+  letter-spacing: -0.04em;
+  padding: 0 2rem 0 0;
+}
+.booking p {
+  font-size: 0.92rem;
+}
+.booking-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 1rem 0;
+}
+.booking-grid label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.booking-grid label:nth-child(n + 5) {
+  grid-column: 1/-1;
+}
+.booking-grid :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  background: white;
+  display: block;
+  font:
+    400 1rem/1.35 "Segoe UI",
+    sans-serif;
+  color: var(--ink);
+  border: 1px solid #b7afa3;
+  padding: 0.6rem;
+  border-radius: 0.6rem;
+  margin-top: 0.25rem;
+  resize: vertical;
+}
+.booking .privacy {
+  font-size: 0.84rem;
+}
+.booking .booking-error {
+  color: #932f14;
+}
+.booking button,
+.receipt button {
+  width: 100%;
+  margin-top: 0.7rem;
+}
+.booking fieldset:disabled {
+  opacity: 0.7;
+}
+.receipt {
+  padding: 1rem 0;
+}
+@media (max-width: 27rem) {
+  .booking-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 24rem) {
+  .hero-actions .icon {
+    display: none;
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "test:web": "node tests/web.mjs",
+    "format": "prettier --write src tests vite.config.ts tsconfig.json",
+    "build:pages": "tsc && vite build --config pages.config.ts"
+  },
+  "name": "toilet-doctor",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module"
+}
