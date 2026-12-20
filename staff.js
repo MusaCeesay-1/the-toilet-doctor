@@ -227,6 +227,25 @@ function render() {
     el(".when").textContent = row.confirmed_at
       ? "Visit time · " + stamp(row.confirmed_at) + " GMT"
       : "Preferred date · " + row.preferred_date;
+    if (row.status === "confirmed" && row.customer_email) {
+      const mail = document.createElement("a");
+      mail.textContent = "Draft email confirmation";
+      const ref = row.id.slice(0, 8).toUpperCase();
+      mail.href =
+        "mailto:" +
+        encodeURIComponent(row.customer_email).replace("%40", "@") +
+        "?subject=" +
+        encodeURIComponent("The Toilet Doctor visit confirmed [" + ref + "]") +
+        "&body=" +
+        encodeURIComponent(
+          "Your visit with The Toilet Doctor is confirmed for " +
+            stamp(row.confirmed_at) +
+            " GMT (The Gambia). Your reference is " +
+            ref +
+            ". For changes, call +220 877000451 or +220 833998241.",
+        );
+      el(".when").after(mail);
+    }
     el(".schedule").hidden = row.status !== "pending";
     const time = el("input");
     time.min = today();
