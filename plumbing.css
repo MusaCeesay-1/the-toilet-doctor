@@ -1,0 +1,285 @@
+:root {
+  --ink: #21221f;
+  --muted: #605d56;
+  --paper: #f8f6f1;
+  --white: #fff;
+  --line: #e4ded5;
+  --pale: #f4ede3;
+  --dark: #1b1c19;
+  --bronze: #92572b;
+  --gold: #ebbd8b;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 "Segoe UI", sans-serif }
+a { color: inherit; text-underline-offset: .22em }
+img { display: block; max-width: 100%; height: auto }
+h1,h2,h3,p { margin: 0 }
+h1,h2,h3,.brand { font: normal 1.65rem/1.1 Georgia, serif; letter-spacing: -.035em }
+h2 { font-size: clamp(2.2rem,4vw,3.55rem); letter-spacing: -.05em }
+button,summary { cursor: pointer }
+summary { padding: .8rem 0; font-weight: 600 }
+:focus-visible { outline: 3px solid #b87535; outline-offset: 4px }
+.skip-link { position: absolute; top: -8rem; padding: 1rem; background: white; z-index: 3 }
+.skip-link:focus { top: 0 }
+.shell { width: min(1160px,91%); margin: auto }
+.icon-library { position: absolute; width: 0; height: 0 }
+.icon { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.site-header { border-bottom: 1px solid var(--line) }
+.header-inner,.brand,.site-nav,.button,.hero-actions,.carousel,.contact-actions,.location,.footer-inner {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.header-inner { justify-content: space-between; padding-block: 1rem }
+.brand,.site-nav a,.button,.request { text-decoration: none }
+.brand-mark { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: white }
+.brand-mark img { width: 221%; max-width: none; transform: translate(-23.5%,-26%) }
+.site-nav { gap: clamp(1rem,2.4vw,2.25rem); font-size: .94rem; font-weight: 600 }
+.site-nav a:hover,.request:hover { color: var(--bronze); text-decoration: underline }
+.button,.carousel button {
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  min-height: 46px;
+  padding: .7rem 1.3rem;
+  font: 600 .94rem/1.25 "Segoe UI",sans-serif;
+  background: transparent;
+  color: inherit;
+}
+.button-outline { border-color: #b7afa3 }
+.button-primary,.header-call { background: var(--ink); color: white; border-color: var(--ink) }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  margin-top: 24px;
+  background: var(--dark);
+  color: var(--paper);
+}
+.hero-copy { padding: clamp(2.4rem,4.2vw,4rem) 0 clamp(2.4rem,4.2vw,4rem) 6%; width: 51% }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  margin-bottom: .8rem;
+}
+.eyebrow span { background: currentColor; height: 1px; width: 32px }
+.hero .eyebrow,.contact-intro .eyebrow { color: var(--gold) }
+h1 { font-size: clamp(4rem,7.3vw,6.45rem); letter-spacing: -.055em; line-height: .96; margin: 1.4rem 0 }
+em { color: #e6b27d }
+.description { max-width: 24rem; width: 95%; color: #e6e1d9; font-size: 1.06rem }
+.hero-actions { margin-top: 1.85rem; flex-wrap: wrap }
+.visual { position: absolute; inset: 0 0 0 auto; width: 58%; z-index: -1; overflow: hidden }
+.visual img,.visual::after { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.visual::after {
+  content: "";
+  background: linear-gradient(90deg,var(--dark) 3%,transparent 56%),linear-gradient(0deg,#000c,transparent 34%);
+}
+.carousel { position: absolute; bottom: 1.45rem; right: 5%; font-size: .9rem; font-weight: 600; z-index: 1 }
+.carousel[hidden] { display: none }
+.carousel span { margin-right: .4rem; text-shadow: 0 1px 5px black }
+.carousel button { width: 46px; padding: 0; font-size: 1.25rem }
+.hero .button-outline,.carousel button { border-color: #fff8; background: #18171360 }
+.button-accent,.hero .button:hover,.carousel button:hover { background: var(--gold); color: var(--dark); border-color: var(--gold) }
+.button:hover { background: var(--bronze); color: white; border-color: var(--bronze) }
+.section { margin-block: clamp(2.75rem,5vw,4.5rem) }
+.service-grid,.plumbing-photo-grid,.contact-layout { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.3rem; margin-top: 1.8rem }
+.plumbing-photo-grid,.contact-layout { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 1.3rem }
+.service-card { border-radius: 18px; border: 1px solid var(--line); background: white; overflow: hidden; display: flex; flex-direction: column }
+.service-card img { width: 100%; height: clamp(10rem,16vw,13rem); object-fit: cover }
+.plumbing-photo-copy { padding: 1.4rem; display: flex; flex-direction: column; flex: 1 }
+.plumbing-photo-copy p { margin: .6rem 0 1.25rem; color: var(--muted) }
+.request { color: var(--bronze); font-size: .94rem; font-weight: 650; margin-top: auto; padding-block: .4rem; align-self: start }
+.contact-layout { border-radius: 22px; background: var(--dark); padding: clamp(1.5rem,4vw,3rem); align-items: center; gap: 2rem }
+.contact-intro { color: var(--paper) }
+.contact-intro h2 { margin-bottom: 1rem }
+
+
+.contact-list { background: var(--paper); border-radius: 14px; padding: 0 1.4rem }
+.contact-item { padding-block: 1.3rem }
+.contact-item + .contact-item { border-top: 1px solid var(--line) }
+.contact-actions { margin-top: .8rem; flex-wrap: wrap }
+.wifi-email { display: inline-block; margin-top: 1rem; overflow-wrap: anywhere; max-width: 100% }
+.footer { background: var(--dark); color: var(--paper) }
+.footer-inner { padding-block: 2.5rem; gap: 1.5rem }
+.brand-art img { width: 110px; border-radius: .75rem }
+.footer-brand h2 { font-size: 2rem; margin-bottom: .4rem }
+.location { color: var(--gold); margin-top: .4rem }
+
+@media(max-width: 56rem) {
+  .header-inner { flex-wrap: wrap }
+  .site-nav { order: 3; width: 100%; justify-content: space-between; gap: .25rem }
+  .hero-copy { padding-left: 4% }
+  .description { font-size: 1rem }
+  .button { padding-inline: 1rem }
+  .service-grid,.plumbing-photo-grid { gap: .8rem }
+  .plumbing-photo-copy { padding: 1rem }
+  .contact-layout { grid-template-columns: 1fr }
+  .contact-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem }
+  .contact-actions { margin: 0 }
+}
+@media(max-width: 46rem) {
+  .brand { font-size: clamp(1.05rem,5vw,1.5rem); gap: .35rem }
+  .brand-mark { width: 36px; height: 36px }
+  .header-inner { padding: .7rem 0 .3rem; gap: .45rem }
+  .site-nav { font-size: .84rem }
+  .site-nav a { padding-block: .65rem }
+  .button { font-size: .87rem; padding-inline: .85rem; gap: .4rem }
+  .hero { margin-top: 1rem }
+  .hero-copy { width: 100%; padding: 2rem 6% .75rem }
+  h1 { font-size: clamp(3.35rem,15.5vw,5rem); margin: 1rem 0 }
+  .description { width: 100% }
+  .hero-actions { margin-top: 1.2rem; gap: .5rem }
+  .visual { position: relative; width: 100%; height: clamp(14rem,62vw,20rem); z-index: 0 }
+  .visual::after { background: linear-gradient(var(--dark) 3%,transparent 30%,transparent 55%,#000c) }
+  .carousel { bottom: 1rem; left: 6%; gap: .4rem; font-size: .8rem }
+  .carousel span { flex: 1 }
+  .service-grid,.plumbing-photo-grid { grid-template-columns: 1fr; margin-top: 1rem; gap: 1rem }
+  .service-card img { height: auto }
+  .contact-layout { padding: 1.25rem }
+  .contact-list { padding-inline: .8rem }
+  .footer-inner { flex-wrap: wrap }
+  .brand-art img { width: 76px }
+}
+@media(max-width: 23rem) {
+  .button { padding-inline: .65rem }
+  .contact-actions { gap: .35rem }
+  .contact-actions .icon { display: none }
+  .eyebrow { letter-spacing: .14em; gap: .5rem }
+}
+
+.whatsapp-dialog {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #d5e0e6;
+  border-radius: 1.25rem;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 1.5rem 5rem #091e37a0;
+}
+
+.whatsapp-dialog::backdrop { background: #141411b0; }
+body:has(.whatsapp-dialog[open]) { overflow: hidden; }
+
+.whatsapp-panel {
+  position: relative;
+  padding: clamp(1.15rem, 5vw, 2rem);
+}
+
+.dialog-close-form {
+  position: absolute;
+  top: .65rem;
+  right: .8rem;
+}
+
+.dialog-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.dialog-close:is(:hover, :focus-visible) { background: var(--pale); color: var(--ink); }
+.dialog-close .icon { width: 1.3rem; height: 1.3rem; }
+
+.dialog-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  margin-bottom: .85rem;
+  border-radius: 50%;
+  background: #feeee1;
+  color: var(--bronze);
+  font-size: 1.2rem;
+}
+
+.whatsapp-panel h2 { font-size: clamp(1.9rem, 5vw, 2.55rem); }
+.whatsapp-panel p { margin-top: .6rem; color: var(--muted); }
+
+.whatsapp-number-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: 1.15rem;
+}
+
+.whatsapp-number {
+  flex: 1 1 9rem;
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  padding: .6rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  color: var(--ink);
+  background: var(--pale);
+  font: inherit;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+
+.whatsapp-number-row button { cursor: pointer; font-family: inherit; }
+.whatsapp-panel .copy-status { min-height: 1.5em; margin: .25rem 0 .55rem; font-size: .9rem; }
+.whatsapp-continue { width: 100%; }
+
+
+.visual { touch-action:pan-y pinch-zoom }
+.hero .button-accent {gap:.55rem}
+.service-card {position:relative}
+.service-card .request::after {position:absolute;inset:0;content:""}
+.service-card:focus-within {outline:3px solid var(--bronze);outline-offset:3px}
+.service-card .request:focus-visible {outline:none}
+.service-card:is(:hover,:focus-within) .request {text-decoration:underline}
+.contact-note {margin-top:1rem;color:var(--gold)}
+.footer-links {display:grid;gap:.8rem;margin-left:auto}
+.faq {display:grid;grid-template-columns: .85fr 1.15fr;gap:2rem}
+.faq details {border-top:1px solid #d5cec3}
+.faq details:last-child {border-bottom:1px solid #d5cec3}
+.faq summary {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0;list-style:none}
+.faq summary::-webkit-details-marker {display:none}
+.faq summary::after {content:"+";font:1.6rem/1 Georgia;color:var(--bronze)}
+.faq details[open] summary::after {content:"−"}
+.faq details p {color:var(--muted);max-width:60ch;padding-bottom:1.5rem}
+.quick-contact {display:none}
+.whatsapp-panel .copy-status:empty {display:none}
+.whatsapp-continue {margin-top:.8rem}
+.whatsapp-dialog {overscroll-behavior:contain}
+.whatsapp-number-row {margin-top:.8rem}
+.whatsapp-number {flex-basis:8rem;font-size:.92rem}
+@media(prefers-reduced-motion:no-preference) {
+ .service-card,.button,.carousel button {transition:background .2s,color .2s,box-shadow .25s,border-color .2s}
+ .service-card img {transition:transform .45s}
+ .service-card:hover {box-shadow:0 12px 30px #43331f12;border-color:#c5ab8f}
+ .service-card:hover img {transform:scale(1.035)}
+ .whatsapp-dialog[open] {animation:open-panel .18s ease-out}
+ @keyframes open-panel {from {opacity:0;transform:translateY(.65rem)}}
+}
+@media(max-width:46rem) {
+ .faq {grid-template-columns:1fr;gap:1.4rem}
+ .footer-links {width:100%;display:flex;justify-content:space-between;flex-wrap:wrap}
+ .quick-contact:not([hidden]) {display:flex;position:fixed;inset:auto 0 0;z-index:2;gap:.5rem;background:var(--paper);border-top:1px solid var(--line);padding:.6rem 4.5% calc(.6rem + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #241e1912}
+ .quick-contact .button {flex:auto}
+ body:has(.quick-contact) .footer {padding-bottom:calc(4.5rem + env(safe-area-inset-bottom))}
+ html {scroll-padding-bottom:5rem}
+ .hero .button {padding-inline:.72rem}
+}
+@media(max-width:23rem){
+ .hero .button {font-size:.81rem;padding-inline:.57rem}
+ .whatsapp-number-row button {width:100%}
+}

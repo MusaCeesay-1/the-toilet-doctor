@@ -23,6 +23,12 @@ function enableWhatsappDialog(dialog) {
       numberField.value = link.dataset.whatsappNumber;
       continueLink.href = link.href;
       copyStatus.textContent = "";
+      dialog.dispatchEvent(
+        new CustomEvent("request-open", {
+          detail: { online: link.hasAttribute("data-booking") },
+        }),
+      );
+      dialog.scrollTop = 0;
       dialog.showModal();
     });
   });
@@ -38,7 +44,8 @@ function enableWhatsappDialog(dialog) {
       if (dialog.open && numberField.value === number) {
         numberField.focus();
         numberField.select();
-        copyStatus.textContent = "The number is selected. Copy it using your device.";
+        copyStatus.textContent =
+          "The number is selected. Copy it using your device.";
       }
     }
   });
@@ -50,6 +57,8 @@ function enableWhatsappDialog(dialog) {
   });
 
   dialog.addEventListener("close", () => {
+    if (dialog.open) return;
+    if (opener) continueLink.href = opener.href;
     opener?.focus({ preventScroll: true });
   });
 }
