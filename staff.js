@@ -12,7 +12,7 @@ if (activation) {
   login.password.minLength = 12;
   $("#login button").textContent = "Activate staff access";
   message.textContent =
-    "Enter the invited email and a new password of at least 12 characters.";
+    "Use the email address that received the invitation. Choose a new staff password of at least 12 characters.";
 }
 let token = "",
   rows = [],
@@ -61,15 +61,28 @@ async function request(path, options = {}) {
   });
   if (key !== token) throw Error("Session changed.");
   if (!response.ok) {
-    if (response.status === 401 && key)
+    if (response.status === 429)
+      throw Error("Too many attempts. Wait a few minutes before trying again.");
+    if (path.startsWith("/auth/v1/token")) {
+      if ([400, 401, 403].includes(response.status))
+        throw Error(
+          "Sign-in failed. Check your invited email and staff password. If this is your first visit, open the setup link in your invitation email.",
+        );
+      throw Error(
+        "Sign-in is temporarily unavailable. Please try again later.",
+      );
+    }
+    if (response.status === 401 && key) {
       signOut("Session expired. Sign in again.");
-    throw Error(
-      response.status === 409
-        ? "That start time is taken. Choose another time."
-        : response.status === 400
-          ? "Check the details and visit time."
-          : "Unable to continue. Check access and try again.",
-    );
+      throw Error("Session expired. Sign in again.");
+    }
+    if (options.method === "PATCH") {
+      if (response.status === 409)
+        throw Error("That start time is taken. Choose another time.");
+      if (response.status === 400)
+        throw Error("Check the details and visit time.");
+    }
+    throw Error("Unable to continue. Check access and try again.");
   }
   return response.status === 204 ? null : response.json();
 }
@@ -87,14 +100,20 @@ login.onsubmit = async (event) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ code: activation, password, email }),
       });
-      if (!result.ok)
+      if (result.status === 403)
         throw Error(
-          "This link could not be activated. It may have expired or already been used.",
+          "Check that you entered the email that received this invitation. If it matches, reopen the latest setup link or ask for a new invitation.",
+        );
+      if (result.status !== 201)
+        throw Error(
+          "We couldn’t verify activation. Try signing in if you already set your password, or ask for a new invitation.",
         );
       activation = null;
       login.reset();
       login.email.value = email;
       login.password.autocomplete = "current-password";
+      login.password.removeAttribute("minlength");
+      login.password.focus();
       $("#login h2").textContent = "Staff sign in";
       $("#login button").textContent = "Sign in";
       message.textContent =
@@ -124,8 +143,13 @@ login.onsubmit = async (event) => {
     timer = setInterval(() => refresh(false), 30000);
     await refresh(true);
   } catch (e) {
-    if (token) signOut(e.message);
-    else message.textContent = e.message;
+    const reason =
+      e instanceof TypeError || e.name === "TimeoutError"
+        ? "Couldn’t reach the staff service. Check your connection and try again."
+        : e.message;
+    if (token) signOut(reason);
+    else message.textContent = reason;
+    message.scrollIntoView({ block: "nearest" });
   } finally {
     $("#login button").disabled = false;
   }

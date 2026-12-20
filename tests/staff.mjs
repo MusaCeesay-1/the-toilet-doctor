@@ -8,6 +8,8 @@ try {
   page.setDefaultTimeout(15000);
   page.on("pageerror", (err) => console.error(err.message));
   let staff = false;
+  let rejectLogin = true;
+  let activating = false;
   const row = {
     id: "12345678-1000-4010-8420-816354abcde0",
     service: "Repairs",
@@ -23,6 +25,18 @@ try {
     const req = route.request();
     const path = new URL(req.url()).pathname;
     let json = {};
+    let status = 200;
+    if (path.endsWith("/activate-staff")) {
+      assert.equal(req.postDataJSON().code, "a".repeat(64));
+      status = activating ? 201 : 403;
+    }
+    if (path.endsWith("/token") && rejectLogin) {
+      return route.fulfill({
+        status: 400,
+        json: { code: "invalid_credentials" },
+        headers: { "Access-Control-Allow-Origin": "*" },
+      });
+    }
     if (path.endsWith("/token"))
       json = { access_token: "test", expires_in: 3600 };
     if (path.endsWith("/is_booking_staff")) json = staff;
@@ -35,7 +49,7 @@ try {
       json = [row];
     }
     await route.fulfill({
-      status: 200,
+      status,
       json,
       headers: { "Access-Control-Allow-Origin": "*" },
     });
@@ -46,6 +60,32 @@ try {
     await page.locator("[name=password]").fill("fictional password");
     await page.locator("#login button").click();
   }
+  await login();
+  await page
+    .locator("#message")
+    .filter({ hasText: "Sign-in failed" })
+    .waitFor();
+  assert.doesNotMatch(await page.locator("#message").innerText(), /visit time/);
+  await page.goto(
+    server.resolvedUrls.local[0] +
+      "staff.html?test=1#activate=" +
+      "a".repeat(64),
+  );
+  await page.getByText("Set your password", { exact: true }).waitFor();
+  assert.ok(!page.url().includes("#activate"));
+  await login();
+  await page
+    .locator("#message")
+    .filter({ hasText: "received this invitation" })
+    .waitFor();
+  activating = true;
+  await login();
+  await page
+    .locator("#message")
+    .filter({ hasText: "Account activated" })
+    .waitFor();
+  assert.equal(await page.locator("[name=password]").inputValue(), "");
+  rejectLogin = false;
   await login();
   await page
     .locator("#message")
