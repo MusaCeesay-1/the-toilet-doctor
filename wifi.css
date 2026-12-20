@@ -53,9 +53,7 @@
 .wifi-footer .footer-inner {
   justify-content: space-between;
 }
-.wifi-email {
-  color: var(--gold);
-}
+
 @media (max-width: 46rem) {
   .wifi-hero .hero-copy {
     width: 100%;

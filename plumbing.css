@@ -105,7 +105,7 @@ em { color: #e6b27d }
 .contact-item { padding-block: 1.3rem }
 .contact-item + .contact-item { border-top: 1px solid var(--line) }
 .contact-actions { margin-top: .8rem; flex-wrap: wrap }
-.wifi-email { display: inline-block; margin-top: 1rem; overflow-wrap: anywhere; max-width: 100% }
+.contact-email { color: var(--gold); display: inline-block; margin-top: 1rem; overflow-wrap: anywhere; max-width: 100% }
 .footer { background: var(--dark); color: var(--paper) }
 .footer-inner { padding-block: 2.5rem; gap: 1.5rem }
 .brand-art img { width: 110px; border-radius: .75rem }

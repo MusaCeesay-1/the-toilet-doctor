@@ -26,9 +26,15 @@ try {
     });
   });
   const base = server.resolvedUrls.local[0];
+  async function checkEmail() {
+    const email = page.locator('#contact a[href^="mailto:"]');
+    assert.equal(await email.innerText(), "info@toiletdoctorgambia.com");
+    assert.equal(await email.getAttribute("href"), "mailto:info@toiletdoctorgambia.com");
+  }
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 740 });
     await page.goto(base);
+    await checkEmail();
     await page.locator("[data-booking]").click();
     const booking = page.locator(".booking");
     await booking.locator("select").selectOption({ label: "Boreholes" });
@@ -131,6 +137,7 @@ try {
     }
     await page.locator('.site-nav [href="tranquil-wifi.html"]').click();
     await page.waitForURL("**/tranquil-wifi.html");
+    await checkEmail();
     assert.equal(await page.evaluate(() => document.body.scrollWidth), width);
     for (const period of ["24 hours", "7 days", "1 month"]) {
       await page.getByLabel("Ask about " + period + " on WhatsApp").click();
