@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src https://dbtrenqrcnbjsuauuxyj.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Visit requests | The Toilet Doctor</title>
+    <link rel="stylesheet" href="plumbing.css" />
+    <link rel="stylesheet" href="staff.css" />
+    <script type="module" src="staff.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a href="./" class="brand">The Toilet Doctor</a>
+        <button class="button button-outline" id="logout" hidden>
+          Sign out
+        </button>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="intro">
+        <p class="eyebrow">Brusubi <span></span> Staff</p>
+        <h1>Visit <em>requests.</em></h1>
+        <p id="message" role="status">Sign in to manage visits.</p>
+      </div>
+      <form id="login" method="post">
+        <h2>Staff sign in</h2>
+        <label
+          >Email<input
+            type="email"
+            name="email"
+            autocomplete="username"
+            required
+        /></label>
+        <label
+          >Password<input
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            required
+        /></label>
+        <button class="button button-primary">Sign in</button>
+      </form>
+      <section id="dashboard" hidden>
+        <div class="tools">
+          <label
+            >Show
+            <select id="filter">
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="">All requests</option>
+            </select></label
+          >
+          <button class="button button-outline" id="refresh">Refresh</button>
+          <button class="button button-outline" id="alerts" hidden>
+            Enable browser alerts
+          </button>
+        </div>
+        <p id="counts" aria-live="polite"></p>
+        <div id="visits"></div>
+      </section>
+    </main>
+    <template id="card">
+      <article>
+        <div class="meta"><strong></strong><span></span></div>
+        <h2></h2>
+        <p class="info"></p>
+        <p class="notes"></p>
+        <a class="phone"></a>
+        <p class="when"></p>
+        <form class="schedule">
+          <label
+            >Agreed time in The Gambia<input type="datetime-local" required
+          /></label>
+          <button class="button button-primary">Confirm visit</button>
+        </form>
+        <div class="tools">
+          <button class="button button-primary complete">Mark completed</button
+          ><button class="button button-outline cancel">Cancel request</button>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>

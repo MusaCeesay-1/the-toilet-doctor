@@ -1,0 +1,111 @@
+[hidden] {
+  display: none !important;
+}
+main {
+  padding: 2rem 0 4rem;
+}
+.intro {
+  padding: clamp(1.5rem, 5vw, 3rem);
+  background: var(--dark);
+  color: white;
+  border-radius: 20px;
+}
+.intro .eyebrow {
+  color: var(--gold);
+}
+h1 {
+  font-size: clamp(2.7rem, 6vw, 5rem);
+  margin: 0.7rem 0 1.2rem;
+}
+h2 {
+  font-size: 1.9rem;
+}
+article,
+#login {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(1.2rem, 4vw, 2rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#login {
+  max-width: 28rem;
+  margin: 2rem auto;
+}
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  min-width: 0;
+}
+input,
+select {
+  font: inherit;
+  font-weight: 400;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #aa9d8b;
+  padding: 0.75rem;
+  border-radius: 0.65rem;
+  min-width: 0;
+  max-width: 100%;
+}
+input {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+}
+#login label,
+#login button,
+.when,
+.schedule {
+  margin-top: 1rem;
+}
+#login button {
+  width: 100%;
+}
+.tools,
+.schedule,
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+#dashboard > .tools {
+  margin: 1.5rem 0 1rem;
+}
+.meta {
+  justify-content: space-between;
+  font-size: 0.86rem;
+  color: var(--bronze);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+#visits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+article .tools {
+  margin-top: 1rem;
+}
+article p {
+  margin: 0.6rem 0;
+  color: var(--muted);
+}
+.notes {
+  white-space: pre-wrap;
+}
+.schedule label {
+  flex: 1 1 14rem;
+}
+button:disabled {
+  opacity: 0.55;
+}
+.cancel {
+  color: #852d10;
+}
